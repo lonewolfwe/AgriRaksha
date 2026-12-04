@@ -1,0 +1,291 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Public role and localization preferences for an AgriAdvisor farmer or administrator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["farmer", "admin"] },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi", "mr", "es"] },
+        "region": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "preferredLanguage", "region", "createdAt", "updatedAt"]
+    },
+    "UserPrivateContact": {
+      "title": "User Private Contact",
+      "description": "Isolated PII contact information for a user.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "updatedAt"]
+    },
+    "Farm": {
+      "title": "Farm",
+      "description": "Registered agricultural plot owned by a farmer.",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "region": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cropType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "cropStage": {
+          "type": "string",
+          "enum": ["germination", "vegetative", "flowering", "fruiting", "harvest_ready"]
+        },
+        "areaHectares": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "farmId",
+        "name",
+        "ownerUid",
+        "ownerName",
+        "region",
+        "cropType",
+        "cropStage",
+        "areaHectares",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Sensor": {
+      "title": "IoT Sensor Node",
+      "description": "Field IoT hardware probe mapped to a farm.",
+      "type": "object",
+      "properties": {
+        "sensorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "region": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "maintenance", "offline"] },
+        "batteryPct": { "type": "number" },
+        "lastReadingAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "sensorId",
+        "farmId",
+        "ownerUid",
+        "label",
+        "region",
+        "status",
+        "batteryPct",
+        "lastReadingAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SensorReading": {
+      "title": "Sensor Reading",
+      "description": "Raw IoT telemetry combined with transformed agronomic context.",
+      "type": "object",
+      "properties": {
+        "readingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sensorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "region": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cropType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "cropStage": {
+          "type": "string",
+          "enum": ["germination", "vegetative", "flowering", "fruiting", "harvest_ready"]
+        },
+        "soilMoisture": { "type": "number" },
+        "temperature": { "type": "number" },
+        "humidity": { "type": "number" },
+        "nitrogen": { "type": "number" },
+        "phosphorus": { "type": "number" },
+        "potassium": { "type": "number" },
+        "moistureStatus": { "type": "string", "enum": ["low", "optimal", "high"] },
+        "urgencyLevel": { "type": "string", "enum": ["normal", "watch", "critical"] },
+        "riskFlags": { "type": "array" },
+        "recordedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "readingId",
+        "farmId",
+        "sensorId",
+        "ownerUid",
+        "region",
+        "cropType",
+        "cropStage",
+        "soilMoisture",
+        "temperature",
+        "humidity",
+        "nitrogen",
+        "phosphorus",
+        "potassium",
+        "moistureStatus",
+        "urgencyLevel",
+        "riskFlags",
+        "recordedAt"
+      ]
+    },
+    "Recommendation": {
+      "title": "Advisory Recommendation",
+      "description": "Plain-language multilingual recommendation generated from agronomic context.",
+      "type": "object",
+      "properties": {
+        "recId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "readingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "diseaseReportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cropType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "cropStage": {
+          "type": "string",
+          "enum": ["germination", "vegetative", "flowering", "fruiting", "harvest_ready"]
+        },
+        "language": { "type": "string", "enum": ["en", "hi", "mr", "es"] },
+        "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "actionSteps": { "type": "array" },
+        "timingWindow": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "whyItMatters": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "acknowledged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "recId",
+        "farmId",
+        "readingId",
+        "ownerUid",
+        "cropType",
+        "cropStage",
+        "language",
+        "severity",
+        "headline",
+        "actionSteps",
+        "timingWindow",
+        "whyItMatters",
+        "acknowledged",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DiseaseReport": {
+      "title": "Crop Disease Report",
+      "description": "Vision-detected crop disease report merged with farm telemetry context.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "region": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cropType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "cropStage": {
+          "type": "string",
+          "enum": ["germination", "vegetative", "flowering", "fruiting", "harvest_ready"]
+        },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 180000 },
+        "diseaseName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "confidence": { "type": "number" },
+        "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "affectedArea": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "plainExplanation": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "language": { "type": "string", "enum": ["en", "hi", "mr", "es"] },
+        "mergedWithSensor": { "type": "boolean" },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reportId",
+        "farmId",
+        "ownerUid",
+        "region",
+        "cropType",
+        "cropStage",
+        "imageUrl",
+        "diseaseName",
+        "confidence",
+        "severity",
+        "affectedArea",
+        "plainExplanation",
+        "language",
+        "mergedWithSensor",
+        "resolved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Alert": {
+      "title": "Farm Alert",
+      "description": "Urgent field alert raised when sensor readings or disease reports indicate crop risk.",
+      "type": "object",
+      "properties": {
+        "alertId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sensorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "region": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "severity": { "type": "string", "enum": ["warning", "critical"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "alertId",
+        "farmId",
+        "sensorId",
+        "ownerUid",
+        "region",
+        "severity",
+        "title",
+        "message",
+        "resolved",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores farmer and administrator profiles and language preferences."
+    },
+    "/users/{userId}/private/contact": {
+      "schema": { "$ref": "#/entities/UserPrivateContact" },
+      "description": "Stores isolated PII contact details accessible only to the owner or admins."
+    },
+    "/farms/{farmId}": {
+      "schema": { "$ref": "#/entities/Farm" },
+      "description": "Stores registered agricultural plots and current crop growth stages."
+    },
+    "/sensors/{sensorId}": {
+      "schema": { "$ref": "#/entities/Sensor" },
+      "description": "Stores IoT sensor device registrations and farm mappings."
+    },
+    "/sensorReadings/{readingId}": {
+      "schema": { "$ref": "#/entities/SensorReading" },
+      "description": "Stores raw IoT telemetry and structured agronomic context."
+    },
+    "/recommendations/{recId}": {
+      "schema": { "$ref": "#/entities/Recommendation" },
+      "description": "Stores plain-language multilingual LLM crop recommendations."
+    },
+    "/diseaseReports/{reportId}": {
+      "schema": { "$ref": "#/entities/DiseaseReport" },
+      "description": "Stores image-based crop disease detection reports."
+    },
+    "/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/Alert" },
+      "description": "Stores active and resolved crop risk alerts."
+    }
+  }
+}

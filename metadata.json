@@ -1,0 +1,6 @@
+{
+  "name": "AgriAdvisor",
+  "description": "IoT crop sensor advisory platform delivering plain-language multilingual recommendations for farmers and regional farm administrators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
